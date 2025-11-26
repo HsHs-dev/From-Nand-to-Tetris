@@ -1,0 +1,33 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/03/a/RAM8.hdl
+/**
+ * Memory of eight 16-bit registers.
+ * If load is asserted, the value of the register selected by
+ * address is set to in; Otherwise, the value does not change.
+ * The value of the selected register is emitted by out.
+ */
+CHIP RAM8 {
+    IN in[16], load, address[3];
+    OUT out[16];
+
+    PARTS:
+    //// Replace this comment with your code.
+
+    DMux8Way(in=load, sel=address, a=one, b=two, c=three, d=four,
+    e=five, f=six, g=seven, h=eight);
+
+    Register(in=in, load=one, out=oneOUT);
+    Register(in=in, load=two, out=twoOUT);
+    Register(in=in, load=three, out=threeOUT);
+    Register(in=in, load=four, out=fourOUT);
+    Register(in=in, load=five, out=fiveOUT);
+    Register(in=in, load=six, out=sixOUT);
+    Register(in=in, load=seven, out=sevenOUT);
+    Register(in=in, load=eight, out=eightOUT);
+
+    Mux8Way16(a=oneOUT, b=twoOUT, c=threeOUT, d=fourOUT,
+    e=fiveOUT, f=sixOUT, g=sevenOUT, h=eightOUT, sel=address, out=out);
+    
+}

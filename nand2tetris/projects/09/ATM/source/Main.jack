@@ -1,0 +1,82 @@
+class Main {
+
+    function void main() {
+
+        var Account a;
+        var int id;
+        var boolean exit;
+        var int choice;
+        var int amount;
+        var int depAmount;
+        var int counter;
+
+        let a = Account.new(1,100);  
+        
+        while (true) {
+
+            let id = Keyboard.readInt("Enter an id: ");
+            do Output.println();
+
+
+            while (id > 9 | id < 0) {
+                let id = Keyboard.readInt("Enter a valid id: ");
+                do Output.println();
+
+            }
+
+            let exit = false;
+
+            while (~exit) {
+                do Output.printString("Main menu");
+                do Output.println();
+                do Output.printString("1: check balance");
+                do Output.println();
+                do Output.printString("2: withdraw");
+                do Output.println();
+                do Output.printString("3: deposit");
+                do Output.println();
+                do Output.printString("4: exit");
+                do Output.println();
+
+                let choice = Keyboard.readInt("Enter a choice: ");
+                do Output.println();
+
+                if (choice = 1) {
+                    do Screen.clearScreen();
+                    do Output.printInt(a.getBalance());
+                }
+                    
+                if (choice = 2) {
+                        let amount = Keyboard.readInt("Enter the amount to withdraw: ");
+                        do Output.println();
+                        do a.withdraw(amount);
+                } 
+                
+                    
+                if (choice = 3) {
+                        let amount = Keyboard.readInt("Enter the amount to deposit: ");
+                        do Output.println();
+                        do a.deposit(depAmount);
+                    }
+
+                if (choice = 4) {
+                    let exit = true;
+                }
+
+                do Output.println();
+                let counter = counter + 1;
+                if (counter = 4) {
+                    do Screen.clearScreen();
+                }
+
+            }
+        }
+
+        return;
+    }
+}
+
+
+
+
+

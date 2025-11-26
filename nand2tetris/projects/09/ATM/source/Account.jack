@@ -1,0 +1,64 @@
+class Account {
+
+    field int id;
+    field int balance;
+    field int annualInterestRate;
+
+
+    constructor Account new(int x, int y) {
+        let id = x;
+        let balance = y;
+        let annualInterestRate = 0;
+        return this;
+    }
+
+    method int getId() {
+        return id;
+    }
+
+    method void setId(int x) {
+        let id = x;
+        return;
+    }
+
+    method int getBalance() {
+        return balance;
+    }
+
+    method void setBalance(int x) {
+        let balance = x;
+        return;
+    }
+
+    method int getAnnualInterestRate() {
+        return annualInterestRate;
+    }
+
+    method void setAnnualInterestRate(int x) {
+        let annualInterestRate = x;
+        return;
+    }
+
+    method int getMonthlyInterestRate() {
+        return annualInterestRate / 12;
+    }
+
+    method int getMonthlyInterest() {
+        return balance * getMonthlyInterestRate();
+    }
+
+    method void withdraw(int amount) {
+        if (amount > balance) {
+            do Output.printString("No enough cash");
+            do Output.println();
+        } else {
+            let balance = balance - amount;
+        }
+        return;
+    }
+
+    method void deposit(int amount) {
+        let balance = balance + amount;
+        return;
+    }
+}
